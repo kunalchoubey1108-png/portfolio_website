@@ -39,9 +39,9 @@ export async function fetchRepos(): Promise<Repo[]> {
   }
 
   const data: Repo[] = await res.json()
-  // Filter out forks, sort by pushed_at descending
+  // Drop hidden repos, sort by pushed_at descending
   return data
-    .filter((r) => !r.name.includes('.github'))
+    .filter((r) => !r.name.includes('.github') && !['awesome-phone-call-agents', 'ai-job-search'].includes(r.name))
     .sort((a, b) => new Date(b.pushed_at).getTime() - new Date(a.pushed_at).getTime())
 }
 
